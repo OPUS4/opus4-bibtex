@@ -46,8 +46,6 @@ class BibtexImportHelperTest extends TestCase
         $refHelper      = new ReflectionClass(BibtexImportHelper::class);
         $refCollections = $refHelper->getProperty('collectionIds');
 
-        $refCollections->setAccessible(true);
-
         $this->assertEquals(['12345', '67890'], $refCollections->getValue($helper));
     }
 }

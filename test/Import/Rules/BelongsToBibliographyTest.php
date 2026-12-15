@@ -32,6 +32,7 @@
 namespace OpusTest\Bibtex\Import\Rules;
 
 use Opus\Bibtex\Import\Rules\BelongsToBibliography;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class BelongsToBibliographyTest extends TestCase
@@ -55,8 +56,8 @@ class BelongsToBibliographyTest extends TestCase
     /**
      * @param mixed $arg Test config value
      * @param bool  $res Expected result
-     * @dataProvider dataProvider
      */
+    #[DataProvider('dataProvider')]
     public function testProcess($arg, $res)
     {
         $belongsToBibliographyRule = new BelongsToBibliography();

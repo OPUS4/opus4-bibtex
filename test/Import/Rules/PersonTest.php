@@ -34,6 +34,7 @@ namespace OpusTest\Bibtex\Import\Rules;
 use Opus\Bibtex\Import\Parser;
 use Opus\Bibtex\Import\Processor;
 use Opus\Bibtex\Import\Rules\Person;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class PersonTest extends TestCase
@@ -174,8 +175,8 @@ class PersonTest extends TestCase
 
     /**
      * @param string $fieldValue
-     * @dataProvider valuesWithOrcidAndGndProvider
      */
+    #[DataProvider('valuesWithOrcidAndGndProvider')]
     public function testGetValueWithOrcidAndGnd($fieldValue)
     {
         $rule = new Person();
@@ -215,8 +216,8 @@ class PersonTest extends TestCase
 
     /**
      * @param string $fieldValue
-     * @dataProvider valuesWithEmailProvider
      */
+    #[DataProvider('valuesWithEmailProvider')]
     public function testGetValueWithEmail($fieldValue)
     {
         $rule = new Person();

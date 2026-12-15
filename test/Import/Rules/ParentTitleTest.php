@@ -32,6 +32,7 @@
 namespace OpusTest\Bibtex\Import\Rules;
 
 use Opus\Bibtex\Import\Processor;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class ParentTitleTest extends TestCase
@@ -50,8 +51,8 @@ class ParentTitleTest extends TestCase
      *
      * @param mixed  $arg Value to check given by the data provider
      * @param string $res expected mapping-result
-     * @dataProvider dataProvider
      */
+    #[DataProvider('dataProvider')]
     public function testProcess($arg, $res)
     {
         $proc     = new Processor();

@@ -34,6 +34,7 @@ namespace OpusTest\Bibtex\Import\Rules;
 use Opus\Bibtex\Import\Config\DocumentTypeMapping;
 use Opus\Bibtex\Import\Processor;
 use Opus\Bibtex\Import\Rules\DocumentType;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 use function count;
@@ -54,8 +55,8 @@ class DocumentTypeTest extends TestCase
      *
      * @param string $arg Value to check given by the data provider
      * @param string $res expected mapping-result
-     * @dataProvider dataProvider
      */
+    #[DataProvider('dataProvider')]
     public function testProcessMapping($arg, $res)
     {
         $proc     = new Processor();
